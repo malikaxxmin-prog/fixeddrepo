@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fekra – Where Cairo’s ideas meet capital</title>
+<meta name="description" content="Fekra connects entrepreneurs in Egypt with investors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{--ol:#b0103f;--dk:#fff;--hd:#9c0b38;--bg:#fff8f9;--cd:#fff;--tx:#000;--mu:#222;--ln:#f1d6dd;--wn:#555;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ol:#a3294a;--dk:#000;--hd:#e8909f;--bg:#0e0b0b;--cd:#1b1515;--tx:#f3eaea;--mu:#bdaaaa;--ln:#3d2c2c;--wn:#777;color-scheme:dark}}
+:root[data-theme="dark"]{--ol:#a3294a;--dk:#000;--hd:#e8909f;--bg:#0e0b0b;--cd:#1b1515;--tx:#f3eaea;--mu:#bdaaaa;--ln:#3d2c2c;--wn:#777;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cd);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cd);color:var(--tx);border-bottom:3px solid var(--ol)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px}
+.top b{font-size:18px}.top div{display:flex;gap:6px;align-items:center}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}
+nav a{color:var(--tx);text-decoration:none;white-space:nowrap;padding:7px 12px;border-radius:999px;font-size:14px}
+nav a.on{background:var(--ol);color:#fff}
+main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:24px;margin:.2em 0 .5em;color:var(--hd)}h2{font-size:18px;margin:1.2em 0 .5em;color:var(--hd)}h3{margin:0;font-size:17px}
+p{margin:.4em 0}code{color:var(--mu);font-size:11px;font-weight:400}
+.card,.tiles>div,fieldset{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:0 0 12px}
+button,.btn{background:var(--ol);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5}
+.ghost{background:transparent;color:var(--hd);border:1px solid var(--ln)}.danger{background:var(--wn)}
+.chip{background:var(--cd);color:var(--hd);border:1px solid var(--ln);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;text-decoration:none}
+.chip.on{background:var(--ol);color:#fff}header .chip{background:transparent;color:var(--hd);border-color:var(--ln)}
+label{display:block;margin:0 0 10px;font-weight:600;font-size:14px}label code{float:right}
+input,select,textarea{width:100%;font:inherit;padding:10px;margin-top:4px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx)}
+textarea{min-height:90px}.ck{display:flex;gap:8px;font-weight:400;align-items:center}.ck input{width:auto;margin:0}
+.b{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--ln);white-space:nowrap;color:var(--tx)}
+.b.published,.b.accepted,.b.active{background:var(--ol);color:#fff}.b.closed,.b.rejected,.b.withdrawn{background:var(--wn);color:#fff}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.m{color:var(--mu);font-size:14px;margin:.2em 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tiles>div{text-align:center;font-size:14px;color:var(--mu)}.tiles b{display:block;font-size:26px;color:var(--hd)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hero{background:var(--dk);color:#fff;border-radius:16px;padding:24px 18px;margin-bottom:14px}.hero h1{color:#fff}.hero .m{color:#e6caca}
+.chat{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:46vh;overflow-y:auto}
+.msg{max-width:82%;padding:8px 12px;border-radius:14px;background:var(--ln);color:var(--tx)}.msg.me{align-self:flex-end;background:var(--ol);color:#fff}
+.flag{color:var(--wn);font-size:14px}.tabs{display:flex;gap:8px;margin-bottom:12px}.note{font-size:12px;color:var(--mu);text-align:center;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 16px;border-radius:999px;z-index:40;font-size:14px;max-width:90vw}
+body{font-size:19px;font-weight:700}
+h1{font-size:32px;font-weight:800}h2{font-size:24px;font-weight:800}h3{font-size:21px;font-weight:800}
+.top b{font-size:23px;font-weight:800}nav a,.chip{font-size:17px;font-weight:700}
+.m,label,.tiles>div,.flag{font-size:17px;font-weight:700}.b{font-size:14px;font-weight:700}code{font-size:13px;font-weight:700}
+.ck{font-weight:700}.tiles b{font-size:32px}.note,.toast{font-size:15px}button,.btn{font-size:18px;font-weight:800}
+.top b.brand{font-size:38px;font-weight:900;color:var(--hd);letter-spacing:.5px;line-height:1.1}
+.story{border-left:6px solid var(--ol)}.story p{margin:.7em 0}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#fff 0,var(--bg) 360px) no-repeat,var(--bg)}
+header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);box-shadow:0 2px 16px rgba(176,16,63,.08)}
+nav a{border-radius:12px}nav a.on{background:linear-gradient(135deg,#c4154a,#9c0b38);color:#fff;box-shadow:0 4px 12px rgba(176,16,63,.3)}
+h1,h2{letter-spacing:-.02em}
+.card,.tiles>div,fieldset{border-radius:20px;border:1px solid var(--ln);box-shadow:0 6px 22px rgba(176,16,63,.07);padding:18px}
+button,.btn{background:linear-gradient(135deg,#c4154a,#9c0b38);border-radius:14px;padding:12px 20px;box-shadow:0 6px 16px rgba(176,16,63,.3);transition:transform .15s}
+button:active,.btn:active{transform:scale(.97)}
+.ghost{background:#fff;color:var(--hd);border:2px solid var(--ol);box-shadow:none}
+.chip{background:#fff;color:var(--hd);box-shadow:none;padding:8px 14px}.chip.on{background:var(--ol);color:#fff}
+input,select,textarea{border:2px solid var(--ln);border-radius:14px;background:#fff;padding:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ol);box-shadow:0 0 0 4px rgba(176,16,63,.15)}
+.hero{background:linear-gradient(135deg,#fff 0%,#ffe0e8 100%);color:var(--tx);border:1px solid var(--ln);border-radius:28px;padding:34px 22px;box-shadow:0 14px 40px rgba(176,16,63,.16);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(196,21,74,.35),transparent 70%)}
+.hero>*{position:relative;z-index:1}.hero h1{color:var(--hd);font-size:38px;line-height:1.1;font-weight:900}.hero .m{color:var(--mu)}
+.card.story{border-left:6px solid var(--ol);background:linear-gradient(135deg,#fff,#fff0f3)}
+.msg{border-radius:18px;background:#f8e8ed}.msg.me{background:linear-gradient(135deg,#c4154a,#9c0b38);color:#fff}
+.b{border-radius:8px}.tiles b{color:var(--ol)}
+.toast{background:var(--ol);color:#fff;box-shadow:0 8px 24px rgba(176,16,63,.4)}
+h1,h2,h3,.hero h1{color:#000}
+:root:root:root{--ol:#b0103f;--dk:#fff;--hd:#9c0b38;--bg:#fff8f9;--cd:#fff;--tx:#000;--mu:#222;--ln:#f1d6dd;--wn:#555;color-scheme:light}
+body{color:#000}
+:root:root:root{--bg:#f6f5f5;--ln:#e3dfe0;--mu:#3d3a3b}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;font-weight:500;line-height:1.6;background:var(--bg)}
+main{max-width:980px;padding:28px 20px 64px}
+header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-bottom:1px solid var(--ln)}
+.top{padding:14px 20px 6px}.top b.brand{font-size:30px;font-weight:800;letter-spacing:-.03em}
+nav{padding:0 14px;gap:2px}
+nav a{border-radius:0;padding:10px 14px;font-size:15px;font-weight:600;color:#000;border-bottom:3px solid transparent}
+nav a.on{background:transparent;color:var(--ol);box-shadow:none;border-bottom-color:var(--ol)}
+.chip,header .chip{border-radius:6px;font-size:14px;font-weight:600;padding:7px 12px;border:1px solid #cfc8ca;background:#fff;color:#000;text-transform:capitalize}
+.chip.on{background:var(--ol);color:#fff;border-color:var(--ol)}
+h1{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:1.8em 0 .6em}h3{font-size:18px;font-weight:700}
+.m,.tiles>div,.flag{font-size:15px;font-weight:500}label{font-size:15px;font-weight:600}
+code{font-size:12px;font-weight:500;color:#555}.ck{font-weight:500}
+.b{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:4px;padding:3px 8px}
+.note{font-size:13px;font-weight:500}
+.card,.tiles>div,fieldset{border-radius:12px;border:1px solid var(--ln);box-shadow:none;padding:20px;background:#fff}
+button,.btn{background:var(--ol);border-radius:8px;padding:11px 20px;box-shadow:none;font-size:15px;font-weight:600}
+.ghost{background:#fff;color:#000;border:1px solid #cfc8ca;box-shadow:none}.danger{background:#222}
+input,select,textarea{border:1px solid #cfc8ca;border-radius:8px;padding:11px 12px;font-size:16px;font-weight:500}
+input:focus,select:focus,textarea:focus{border-color:var(--ol);box-shadow:0 0 0 3px rgba(176,16,63,.12)}
+.hero{background:#fff;border:1px solid var(--ln);border-left:6px solid var(--ol);border-radius:12px;box-shadow:none;padding:40px 28px}
+.hero::after{display:none}.hero h1{font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ol);margin:0 0 12px}
+.card.story{border-left:4px solid var(--ol);background:#fff}
+.tiles>div{text-align:left;border-top:3px solid var(--ol)}.tiles b{font-size:30px;font-weight:800;color:#000}
+.step i{border-radius:8px;background:var(--ol);width:32px;height:32px;font-size:15px}.step p{font-weight:500}
+.msg{border-radius:10px;background:#f0eeee;font-weight:500}.msg.me{background:var(--ol);color:#fff}
+.toast{border-radius:8px;background:#111;font-size:14px;font-weight:600;box-shadow:none}
+@media(min-width:820px){#list{display:grid;grid-template-columns:1fr 1fr;gap:16px}#list>p{grid-column:1/-1}#list .card{margin:0}.tiles{grid-template-columns:repeat(4,1fr)}}
+.step{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0}.step p{margin:0}.step i{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c4154a,#9c0b38);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+</style></head><body>
+<header><div class="top"><b class="brand">Fekra</b><div id="who"></div></div><nav id="nav"></nav></header>
+<main id="app"></main><div class="toast" id="toast" hidden></div>
+<noscript><p style="padding:20px">Fekra needs JavaScript to run. Please enable it in your browser.</p></noscript>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STG=['idea','prototype','mvp','early_revenue','growth'];
+const egp=n=>Number(n).toLocaleString('en-US')+' EGP',label=s=>String(s).replace(/_/g,' ');
+const S={user:null,tab:'signup',page:'',rt:0,edit:null,cur:null,open:{},msgFor:null,list:[],total:0,lk:null,msgs:[],poll:null,
+ f:{q:'',industry_id:'',max_funding:'',idea_stage:'',limit:12}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4000)};
+const errMsg=e=>e.details&&e.details.length?e.details.map(d=>d.message).join(' · '):e.message;
+async function api(path,{method='GET',body}={}){
+ let res;
+ try{res=await fetch('/api'+path,{method,credentials:'include',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined})}
+ catch{throw Object.assign(new Error('Cannot reach the server. Check your internet connection'),{status:0})}
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok)throw Object.assign(new Error(data.error||'Something went wrong. Please try again'),{status:res.status,details:data.details});
+ return data;
+}
+async function lookups(){if(!S.lk){const[a,b]=await Promise.all([api('/lookups/industries'),api('/lookups/idea-types')]);S.lk={ind:a.industries,typ:b.idea_types}}return S.lk}
+const go=h=>location.hash==='#'+h?render():(location.hash=h);
+const opt=(l,c)=>l.map(([v,t])=>`<option value="${esc(v)}"${String(c)===String(v)?' selected':''}>${esc(t)}</option>`).join('');
+const F=(c,l,v='',t='text',x='')=>`<label>${l}<code>${c}</code><input name="${c}" type="${t}" value="${esc(v)}" ${x}></label>`;
+const TA=(c,l,v='',x='')=>`<label>${l}<code>${c}</code><textarea name="${c}" ${x}>${esc(v)}</textarea></label>`;
+const Sel=(c,l,o,v)=>`<label>${l}<code>${c}</code><select name="${c}">${opt(o,v)}</select></label>`;
+const empty=t=>`<p class="card">${t}</p>`;
+
+// ---------- reusable pieces ----------
+const card=i=>{const o=S.open[i.id],on=i.my_interest==='active',d=i.description||'';
+ return `<article class="card"><div class="row"><h3>${esc(i.title)}</h3><span class="b ${i.status}">${i.status}</span></div>
+<p class="m">${i.business_name?esc(i.business_name)+' · ':''}${esc(i.industry)} · ${esc(i.idea_type)}</p>
+<p><b>${egp(i.funding_needed)}</b> · stage: ${label(i.idea_stage)}</p>
+<p>${esc(o||d.length<=110?d:d.slice(0,110)+'…')}</p>
+${o?`<p class="m"><b>Target market:</b> ${esc(i.target_market)}</p>`:''}
+<div class="acts"><button class="ghost" data-act="tog" data-id="${i.id}">${o?'Hide details':'Details'}</button>
+${on?`<button class="ghost" data-act="wd" data-id="${i.id}">Interested ✓ Withdraw</button>`:`<button data-act="int" data-id="${i.id}">I’m Interested</button>`}
+<button class="ghost" data-act="rep" data-id="${i.id}">Report</button></div>
+${S.msgFor===i.id?`<form data-form="int"><input type="hidden" name="idea_id" value="${i.id}">${TA('message','Message to the founder','','maxlength="1000" placeholder="Why are you interested?"')}<button>Send interest</button></form>`:''}</article>`};
+const myCard=i=>`<article class="card"><div class="row"><h3>${esc(i.title)}</h3><span class="b ${i.status}">${i.status}</span></div>
+<p class="m">${esc(i.industry)} · ${egp(i.funding_needed)} · ${label(i.idea_stage)}</p>
+<p class="m">${i.interest_count} interested investor${i.interest_count==1?'':'s'}</p>
+${i.status==='closed'?'<p class="m">This idea was closed and can no longer be edited.</p>':`<div class="acts"><button data-act="edit" data-id="${i.id}">Edit</button><button class="ghost" data-act="pub" data-id="${i.id}" data-v="${i.status==='published'?'draft':'published'}">${i.status==='published'?'Unpublish':'Publish'}</button></div>`}</article>`;
+const miniCard=i=>`<article class="card"><div class="row"><h3>${esc(i.title)}</h3><span class="b ${i.status}">${i.status}</span></div><p class="m">${esc(i.industry)} · ${egp(i.funding_needed)} · ${label(i.idea_stage)}</p></article>`;
+async function loadList(){const p=new URLSearchParams(),f=S.f;
+ if(f.q)p.set('q',f.q);if(f.industry_id)p.set('industry_id',f.industry_id);if(f.max_funding)p.set('max_funding',f.max_funding);if(f.idea_stage)p.set('idea_stage',f.idea_stage);p.set('limit',f.limit);
+ const d=await api('/ideas?'+p);S.list=d.ideas;S.total=d.total}
+const listHtml=()=>`<p class="m">${S.total} idea${S.total==1?'':'s'} found</p>`+(S.list.map(card).join('')||empty('No ideas match these filters.'))+(S.list.length<S.total?'<div class="acts"><button class="ghost" data-act="more">Show more</button></div>':'');
+const msgsHtml=m=>m.length?m.map(x=>`<div class="msg ${x.mine?'me':''}">${esc(x.message_body)}</div>`).join(''):'<p class="m">No messages yet. Say hello!</p>';
+const thread=c=>{const acc=c.status==='accepted';
+ return `<div class="card"><div class="row"><div><h3>${esc(c.other_name)}</h3><p class="m">${esc(c.idea_title)}</p></div><span class="b ${c.status}">${c.status}</span></div>
+${c.status==='pending'?(c.initiated_by_me?`<p class="m">Waiting for ${esc(c.other_name)} to accept.</p><div class="acts"><button class="ghost" data-act="st" data-id="${c.id}" data-v="closed">Cancel request</button></div>`:`<p class="m">${esc(c.other_name)} wants to connect with you.</p><div class="acts"><button data-act="st" data-id="${c.id}" data-v="accepted">Accept</button><button class="ghost" data-act="st" data-id="${c.id}" data-v="rejected">Decline</button></div>`):''}
+${acc?`<div class="acts"><button class="ghost" data-act="st" data-id="${c.id}" data-v="closed">Close connection</button></div>`:''}
+<div class="chat" id="chat">${msgsHtml(S.msgs)}</div>
+<form data-form="msg" data-id="${c.id}" class="acts" style="flex-wrap:nowrap"><input name="message_body" maxlength="2000" autocomplete="off" placeholder="${acc?'Type a message':'Chat opens once the connection is accepted'}" ${acc?'':'disabled'} required><button ${acc?'':'disabled'}>Send</button></form></div>`};
+
+// ---------- pages ----------
+const PG={
+home:async()=>`<section class="hero"><p class="eyebrow">Entrepreneur–investor platform · Cairo</p><h1>Where Cairo’s ideas meet capital</h1><p class="m">Entrepreneurs post ideas. Investors discover them, show interest and connect.</p><div class="acts">${S.user?'<a class="btn" href="#dashboard">Go to dashboard</a>':'<a class="btn" href="#auth">Sign up</a>'}</div></section>
+<h2>How it works</h2><div class="card"><h3>For entrepreneurs</h3><div class="step"><i>1</i><p>Sign up and choose <b>Entrepreneur</b>.</p></div><div class="step"><i>2</i><p>Submit your idea with its description, industry, funding needed and target market.</p></div><div class="step"><i>3</i><p>Publish it so investors can find it.</p></div><div class="step"><i>4</i><p>Open <b>Interested investors</b> to see who wants to back you.</p></div><div class="step"><i>5</i><p>Open a connection and chat once the investor accepts.</p></div></div>
+<div class="card"><h3>For investors</h3><div class="step"><i>1</i><p>Sign up and choose <b>Investor</b>.</p></div><div class="step"><i>2</i><p>Set your preferences in <b>Account</b>: industries, idea types and funding range.</p></div><div class="step"><i>3</i><p>Explore ideas and filter by industry, funding and stage.</p></div><div class="step"><i>4</i><p>Tap <b>I’m Interested</b> and send a short message.</p></div><div class="step"><i>5</i><p>Accept the connection and chat with the founder.</p></div></div>
+<h2>Our story</h2><div class="card story"><p>Fekra started with a simple observation in Cairo: good ideas and available money rarely find each other.</p><p>Many entrepreneurs have ideas worth building but no way to reach people who can fund them. Many investors have capital to put to work but struggle to find credible ideas that match what they look for.</p><p>Fekra means “idea” in Arabic. We built it to close that gap: entrepreneurs share their ideas, investors discover the ones that fit, and both can start a conversation.</p></div>`,
+auth:async()=>`<h1>Welcome</h1><div class="tabs"><button class="${S.tab==='signup'?'':'ghost'}" data-act="tab" data-id="signup">Sign up</button><button class="${S.tab==='login'?'':'ghost'}" data-act="tab" data-id="login">Log in</button></div>
+${S.tab==='signup'?`<form class="card" data-form="signup">${F('full_name','Full name','','text','required minlength="2" maxlength="150" autocomplete="name"')}${F('email','Email','','email','required autocomplete="email"')}${F('password','Password (8+ characters)','','password','required minlength="8" maxlength="72" autocomplete="new-password"')}${F('phone','Phone (optional)','','tel','maxlength="30"')}${F('city','City','Cairo','text','required maxlength="100"')}${Sel('role','I am an','entrepreneur investor'.split(' ').map(r=>[r,r[0].toUpperCase()+r.slice(1)]),'entrepreneur')}<p class="m">Your role is stored as <code>users.role</code> and cannot be changed later.</p><button>Create account</button></form>`
+:`<form class="card" data-form="login">${F('email','Email','','email','required autocomplete="email"')}${F('password','Password','','password','required autocomplete="current-password"')}<button>Log in</button></form>`}`,
+dashboard:async()=>{const u=S.user,first=esc(u.full_name.split(' ')[0]);
+ if(u.role==='entrepreneur'){
+  const[a,b,c]=await Promise.all([api('/ideas/mine'),api('/interests/received'),api('/connections')]),ideas=a.ideas;
+  return `<h1>Hello, ${first}</h1><div class="tiles"><div><b>${ideas.length}</b>Ideas</div><div><b>${ideas.filter(i=>i.status==='published').length}</b>Published</div><div><b>${b.interests.filter(i=>i.status==='active').length}</b>Interested investors</div><div><b>${c.connections.length}</b>Connections</div></div>
+<div class="acts"><button data-act="newidea">+ Submit new idea</button><a class="btn ghost" href="#interested">See investors</a></div><h2>My ideas</h2>${ideas.map(myCard).join('')||empty('You have not submitted any ideas yet.')}`}
+ const[p,l,m,c]=await Promise.all([api('/investors/me'),api('/ideas?limit=50'),api('/interests/mine'),api('/connections')]),pr=p.profile;
+ const mt=l.ideas.filter(i=>(pr.min_funding==null||i.funding_needed>=pr.min_funding)&&(pr.max_funding==null||i.funding_needed<=pr.max_funding)&&(!pr.industry_ids.length||pr.industry_ids.includes(i.industry_id)));
+ return `<h1>Hello, ${first}</h1><div class="tiles"><div><b>${mt.length}</b>Matches</div><div><b>${l.total}</b>Published ideas</div><div><b>${m.interests.filter(i=>i.status==='active').length}</b>My interests</div><div><b>${c.connections.length}</b>Connections</div></div>
+<div class="acts"><a class="btn" href="#explore">Explore all ideas</a><a class="btn ghost" href="#account">Edit preferences</a></div><h2>Matches for your preferences</h2>${mt.slice(0,6).map(miniCard).join('')||empty('No matches yet. Set your preferences in Account, or explore all ideas.')}`},
+idea:async()=>{const lk=await lookups();
+ if(!lk.ind.length||!lk.typ.length)return `<h1>Submit an idea</h1>${empty('Industries and idea types have not been set up yet. Please contact the site administrator.')}`;
+ const E=S.edit?(await api('/ideas/'+S.edit)).idea:{title:'',business_name:'',description:'',industry_id:lk.ind[0].id,idea_type_id:lk.typ[0].id,funding_needed:'',target_market:'',idea_stage:'idea',status:'draft'};
+ return `<h1>${S.edit?'Edit idea':'Submit an idea'}</h1><form class="card" data-form="idea">${F('title','Idea title',E.title,'text','required minlength="3" maxlength="200"')}${F('business_name','Business name',E.business_name||'','text','maxlength="200"')}${TA('description','Description',E.description,'required minlength="20" maxlength="5000"')}
+${Sel('industry_id','Industry',lk.ind.map(x=>[x.id,x.name]),E.industry_id)}${Sel('idea_type_id','Idea type',lk.typ.map(x=>[x.id,x.name]),E.idea_type_id)}${F('funding_needed','Funding needed (EGP)',E.funding_needed,'number','required min="0" step="any"')}${Sel('currency','Currency',[['EGP','EGP']],'EGP')}${TA('target_market','Target market',E.target_market,'required maxlength="2000"')}
+${Sel('idea_stage','Idea stage',STG.map(s=>[s,label(s)]),E.idea_stage)}${Sel('status','Status',[['draft','Draft'],['published','Published']],E.status==='published'?'published':'draft')}<div class="acts"><button>Save idea</button><a class="btn ghost" href="#dashboard">Cancel</a></div></form>`},
+interested:async()=>{const{interests:L}=await api('/interests/received');
+ return `<h1>Interested investors</h1>`+(L.map(n=>`<article class="card"><div class="row"><h3>${esc(n.investor_name)}</h3><span class="b ${n.status}">${n.status}</span></div><p class="m">For: ${esc(n.idea_title)}</p>${n.investor_bio?`<p>${esc(n.investor_bio)}</p>`:''}<p class="m">Ticket ${n.min_funding!=null?egp(n.min_funding):'—'} – ${n.max_funding!=null?egp(n.max_funding):'—'}${n.preferred_idea_stage?' · prefers '+label(n.preferred_idea_stage):''}</p>${n.message?`<p>“${esc(n.message)}”</p>`:''}
+${n.status!=='active'?'':`<div class="acts">${n.connection_id?`<button data-act="chat" data-id="${n.connection_id}">Open chat</button>`:`<button data-act="connect" data-id="${n.id}">Open connection</button>`}</div>`}</article>`).join('')||empty('No investor has shown interest yet. Make sure your ideas are published.'))},
+explore:async()=>{const lk=await lookups();await loadList();
+ return `<h1>Explore ideas</h1><div class="card"><label>Search<code>title</code><input data-f="q" value="${esc(S.f.q)}" placeholder="e.g. solar"></label>
+<div class="g2"><select data-f="industry_id"><option value="">All industries</option>${opt(lk.ind.map(x=>[x.id,x.name]),S.f.industry_id)}</select><select data-f="max_funding">${opt([['','Any funding'],[500000,'≤ 500,000 EGP'],[1000000,'≤ 1,000,000 EGP'],[2000000,'≤ 2,000,000 EGP'],[5000000,'≤ 5,000,000 EGP']],S.f.max_funding)}</select></div>
+<select data-f="idea_stage" style="margin-top:8px"><option value="">All stages</option>${opt(STG.map(s=>[s,label(s)]),S.f.idea_stage)}</select></div><div id="list">${listHtml()}</div>`},
+connections:async()=>{const{connections:cs}=await api('/connections');
+ if(!cs.length)return `<h1>Connections</h1>${empty(S.user.role==='entrepreneur'?'No connections yet. Open one from Interested investors.':'No connections yet. Entrepreneurs will contact you after you show interest.')}`;
+ const c=cs.find(x=>x.id===S.cur)||cs[0];S.cur=c.id;S.msgs=(await api(`/connections/${c.id}/messages`)).messages;
+ return `<h1>Connections</h1><div class="chips">${cs.map(x=>`<button class="chip ${x.id===c.id?'on':''}" data-act="pick" data-id="${x.id}">${esc(x.other_name)}</button>`).join('')}</div>${thread(c)}`},
+account:async()=>{const inv=S.user.role==='investor',pr=(await api(inv?'/investors/me':'/entrepreneurs/me')).profile,lk=inv?await lookups():null;
+ return `<h1>Account settings</h1><form class="card" data-form="acct"><h3>Profile <code>user_profiles</code></h3><p></p><label>Email<code>users.email</code><input value="${esc(pr.email)}" disabled></label>${F('full_name','Full name',pr.full_name,'text','required maxlength="150"')}${F('phone','Phone',pr.phone||'','tel','maxlength="30"')}${F('city','City',pr.city,'text','required maxlength="100"')}${F('avatar_url','Avatar URL',pr.avatar_url||'','url','maxlength="500"')}<label>Role<code>role (locked)</code><input value="${S.user.role}" disabled></label>
+${inv?`<h3>Investor profile <code>investor_profiles</code></h3><p></p>${TA('investor_bio','Investor bio',pr.investor_bio||'','maxlength="2000"')}${F('min_funding','Min funding (EGP)',pr.min_funding??'','number','min="0" step="any"')}${F('max_funding','Max funding (EGP)',pr.max_funding??'','number','min="0" step="any"')}${Sel('preferred_idea_stage','Preferred idea stage',[['','No preference'],...STG.map(s=>[s,label(s)])],pr.preferred_idea_stage||'')}
+<fieldset><legend>Preferred industries</legend>${lk.ind.map(n=>`<label class="ck"><input type="checkbox" name="ind" value="${n.id}"${pr.industry_ids.includes(n.id)?' checked':''}> ${esc(n.name)}</label>`).join('')||'<p class="m">None available yet.</p>'}</fieldset>
+<fieldset><legend>Preferred idea types</legend>${lk.typ.map(n=>`<label class="ck"><input type="checkbox" name="typ" value="${n.id}"${pr.idea_type_ids.includes(n.id)?' checked':''}> ${esc(n.name)}</label>`).join('')||'<p class="m">None available yet.</p>'}</fieldset>`
+:`<h3>Entrepreneur profile <code>entrepreneur_profiles</code></h3><p></p>${F('website_url','Website URL',pr.website_url||'','url','maxlength="500"')}${TA('bio','Bio',pr.bio||'','maxlength="2000"')}`}<button>Save changes</button></form>`},
+admin:async()=>{const[a,u]=await Promise.all([api('/admin/ideas'),api('/admin/users')]);
+ return `<h1>Moderation</h1><h2>Ideas</h2>${a.ideas.map(i=>`<article class="card"><div class="row"><h3>${esc(i.title)}</h3><span class="b ${i.status}">${i.status}</span></div><p class="m">By ${esc(i.founder_name)} · ${egp(i.funding_needed)}</p>${i.open_reports?`<p class="flag">⚑ ${i.open_reports} open report${i.open_reports==1?'':'s'}: ${esc(i.report_reasons)}</p>`:''}<div class="acts"><button data-act="ap" data-id="${i.id}">Approve</button><button class="ghost" data-act="cl" data-id="${i.id}">Close</button><button class="danger" data-act="rm" data-id="${i.id}">Remove</button></div></article>`).join('')||empty('No ideas yet.')}
+<h2>Users</h2>${u.users.map(x=>`<div class="card row"><div><b>${esc(x.full_name||x.email)}</b><p class="m">${esc(x.email)} · ${x.role}</p></div><div class="acts" style="margin:0">${x.is_suspended?'<span class="b rejected">suspended</span>':''}<button class="ghost" data-act="sus" data-id="${x.id}" data-v="${x.is_suspended?'0':'1'}">${x.is_suspended?'Reinstate':'Suspend'}</button></div></div>`).join('')||empty('No users yet.')}`}};
+
+// ---------- router ----------
+const NEED=['dashboard','idea','interested','explore','connections','account','admin'];
+const ALLOW={entrepreneur:['home','dashboard','idea','interested','connections','account'],investor:['home','dashboard','explore','connections','account'],admin:['home','admin']};
+function chrome(){const r=S.user&&S.user.role,l=[['home','Home']];
+ if(!S.user)l.push(['auth','Sign up / Login']);
+ else if(r==='admin')l.push(['admin','Moderation']);
+ else{l.push(['dashboard','Dashboard']);if(r==='entrepreneur')l.push(['idea','Submit idea'],['interested','Interested investors']);else l.push(['explore','Explore']);l.push(['connections','Connections'],['account','Account'])}
+ $('#nav').innerHTML=l.map(([h,t])=>`<a href="#${h}" class="${S.page===h?'on':''}">${t}</a>`).join('');
+ $('#who').innerHTML=S.user?`<span class="chip">${r}</span><button class="chip" data-act="out">Log out</button>`:''}
+async function render(){const my=++S.rt;clearInterval(S.poll);
+ let p=(location.hash||'#home').slice(1);if(!PG[p])p='home';
+ if(NEED.includes(p)&&!S.user)p='auth';
+ if(S.user){const r=S.user.role;if(p==='auth'||(p==='dashboard'&&r==='admin'))p=r==='admin'?'admin':'dashboard';
+  else if(!ALLOW[r].includes(p)){toast('That area is not available for your account');p=r==='admin'?'admin':'dashboard'}}
+ const changed=S.page!==p;S.page=p;chrome();$('#app').innerHTML='<p class="note">Loading…</p>';
+ try{const html=await PG[p]();if(my!==S.rt)return;$('#app').innerHTML=html+'<p class="note">Fekra · Cairo</p>';
+  const ch=$('#chat');if(ch){ch.scrollTop=ch.scrollHeight;S.poll=setInterval(pollMsgs,8000)}}
+ catch(e){if(my!==S.rt)return;if(e.status===401){S.user=null;chrome();$('#app').innerHTML='';return go('auth')}
+  $('#app').innerHTML=`<div class="card"><h3>Something went wrong</h3><p class="m">${esc(errMsg(e))}</p><div class="acts"><button data-act="retry">Try again</button></div></div>`}
+ if(changed)scrollTo(0,0)}
+async function pollMsgs(){if(S.page!=='connections'||!S.cur)return;
+ try{const m=(await api(`/connections/${S.cur}/messages`)).messages;if(m.length!==S.msgs.length){S.msgs=m;const ch=$('#chat');if(ch){ch.innerHTML=msgsHtml(m);ch.scrollTop=ch.scrollHeight}}}catch{}}
+
+// ---------- actions ----------
+const run=async(fn,ok)=>{try{await fn();if(ok)toast(ok)}catch(e){if(e.status===401&&S.user){S.user=null;toast('Your session expired. Please log in again');return go('auth')}toast(errMsg(e))}};
+const redraw=()=>{const l=$('#list');l?l.innerHTML=listHtml():render()};
+const A={
+retry:()=>render(),
+tab(t){S.tab=t;render()},
+out:()=>run(async()=>{await api('/auth/logout',{method:'POST'});S.user=null;S.lk=null;go('home')}),
+tog(id){S.open[id]=!S.open[id];redraw()},
+more:()=>{S.f.limit+=12;run(async()=>{await loadList();redraw()})},
+int(id){S.msgFor=id;S.open[id]=true;redraw()},
+wd:(id)=>run(async()=>{await api('/interests/withdraw',{method:'POST',body:{idea_id:id}});await loadList();redraw()},'Interest withdrawn'),
+rep(id){const reason=prompt('Why are you reporting this idea?');if(!reason||!reason.trim())return;run(()=>api(`/ideas/${id}/report`,{method:'POST',body:{reason}}),'Report sent. Thank you')},
+edit(id){S.edit=id;go('idea')},
+newidea(){S.edit=null;go('idea')},
+pub:(id,b)=>run(async()=>{await api(`/ideas/${id}/status`,{method:'PATCH',body:{status:b.dataset.v}});render()},'Idea updated'),
+connect:(id)=>run(async()=>{const d=await api('/connections',{method:'POST',body:{interest_id:id}});S.cur=d.connection.id;go('connections')},'Connection request sent'),
+chat(id){S.cur=id;go('connections')},
+pick(id){S.cur=id;render()},
+st:(id,b)=>run(async()=>{await api(`/connections/${id}`,{method:'PATCH',body:{status:b.dataset.v}});render()},'Connection updated'),
+ap:(id)=>run(async()=>{await api(`/admin/ideas/${id}/approve`,{method:'POST'});render()},'Idea approved'),
+cl:(id)=>run(async()=>{await api(`/admin/ideas/${id}/close`,{method:'POST'});render()},'Idea closed'),
+rm:(id)=>{if(!confirm('Remove this idea permanently?'))return;run(async()=>{await api(`/admin/ideas/${id}`,{method:'DELETE'});render()},'Idea removed')},
+sus:(id,b)=>run(async()=>{await api(`/admin/users/${id}/suspension`,{method:'POST',body:{suspended:b.dataset.v==='1'}});render()},'User updated')};
+const clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==''));
+const SUB={
+async signup(d){const r=await api('/auth/register',{method:'POST',body:Object.fromEntries(d)});S.user=r.user;toast('Welcome to Fekra!');go('dashboard')},
+async login(d){const r=await api('/auth/login',{method:'POST',body:Object.fromEntries(d)});S.user=r.user;go('dashboard')},
+async idea(d){const b=Object.fromEntries(d);if(S.edit)await api('/ideas/'+S.edit,{method:'PUT',body:b});else await api('/ideas',{method:'POST',body:b});S.edit=null;toast('Idea saved');go('dashboard')},
+async int(d){await api('/interests',{method:'POST',body:Object.fromEntries(d)});S.msgFor=null;await loadList();redraw();toast('Interest sent')},
+async msg(d,id){const r=await api(`/connections/${id}/messages`,{method:'POST',body:{message_body:d.get('message_body')}});S.msgs.push(r.message);const ch=$('#chat');ch.innerHTML=msgsHtml(S.msgs);ch.scrollTop=ch.scrollHeight;document.querySelector('[name=message_body]').value=''},
+async acct(d){let b=Object.fromEntries(d);delete b.ind;delete b.typ;
+ if(S.user.role==='investor'){b=clean(b);b.phone=b.phone??'';b.industry_ids=d.getAll('ind').map(Number);b.idea_type_ids=d.getAll('typ').map(Number)}
+ await api(S.user.role==='investor'?'/investors/me':'/entrepreneurs/me',{method:'PUT',body:b});
+ S.user=(await api('/auth/me')).user;toast('Settings saved');render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act])A[b.dataset.act](b.dataset.id,b)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fn=SUB[f.dataset.form];if(!fn)return;
+ const btn=f.querySelector('button:not([type=button])');if(btn)btn.disabled=true;
+ run(()=>fn(new FormData(f),f.dataset.id)).finally(()=>{if(btn&&btn.isConnected)btn.disabled=false})});
+let deb;document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k)return;S.f[k]=e.target.value;S.f.limit=12;
+ clearTimeout(deb);deb=setTimeout(()=>run(async()=>{await loadList();redraw()}),300)});
+addEventListener('hashchange',render);
+api('/auth/me').then(d=>{S.user=d.user}).catch(()=>{}).finally(render);
+</script></body></html>
